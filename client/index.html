@@ -4,87 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Real-Time Collaborative Whiteboard</title>
-    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="topbar">
-      <h1>🎨 Whiteboard</h1>
-      <div class="join-controls">
-        <input id="username" type="text" placeholder="Your name" />
-        <select id="room-select">
-          <option value="Room A">Room A</option>
-          <option value="Room B">Room B</option>
-          <option value="Room C">Room C</option>
-        </select>
-        <button id="join-btn">Join</button>
-      </div>
-    </header>
-
-    <div class="layout">
-      <!-- Toolbar -->
-      <aside class="toolbar">
-        <div class="tool-group">
-          <label>Colors</label>
-          <div class="colors">
-            <button class="color" data-color="#000000" style="background:#000000"></button>
-            <button class="color" data-color="#ff0000" style="background:#ff0000"></button>
-            <button class="color" data-color="#00aa00" style="background:#00aa00"></button>
-            <button class="color" data-color="#0000ff" style="background:#0000ff"></button>
-            <button class="color" data-color="#ffaa00" style="background:#ffaa00"></button>
-            <button class="color" data-color="#aa00ff" style="background:#aa00ff"></button>
-            <input type="color" id="custom-color" value="#000000" title="Custom color" />
-          </div>
-        </div>
-
-        <div class="tool-group">
-          <label>Brush Size <span id="size-label">5</span></label>
-          <input type="range" id="brush-size" min="1" max="40" value="5" />
-        </div>
-
-        <div class="tool-group">
-          <button id="eraser-btn" class="toggle">🧽 Eraser</button>
-        </div>
-
-        <div class="tool-group">
-          <button id="undo-btn">↶ Undo</button>
-          <button id="redo-btn">↷ Redo</button>
-        </div>
-
-        <div class="tool-group">
-          <button id="clear-btn" class="danger">🗑 Clear</button>
-          <button id="save-btn">💾 Save PNG</button>
-        </div>
-
-        <div class="tool-group">
-          <button id="touch-btn" class="toggle">📱 Touch Mode</button>
-        </div>
-      </aside>
-
-      <!-- Canvas -->
-      <main class="canvas-wrap">
-        <canvas id="board"></canvas>
-        <div id="cursor-layer"></div>
-        <div id="status" class="status">Not connected</div>
-      </main>
-
-      <!-- Side panel -->
-      <aside class="sidepanel">
-        <div class="panel-section">
-          <h3>👤 Online Users</h3>
-          <ul id="user-list"></ul>
-        </div>
-        <div class="panel-section chat">
-          <h3>💬 Chat</h3>
-          <div id="chat-messages"></div>
-          <form id="chat-form">
-            <input id="chat-input" type="text" placeholder="Type a message..." />
-            <button type="submit">Send</button>
-          </form>
-        </div>
-      </aside>
-    </div>
-
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="script.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
